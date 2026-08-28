@@ -86,9 +86,20 @@ The approved list is stored in MongoDB, so it survives restarts.
   and help text), or hit **⚡ Quick Setup** to turn features on/off with one
   tap. Every menu shares the same Back / Close buttons, so you never get lost.
 
+- **⚡ Quick Setup** — one-tap toggles for every feature, right from the
+  dashboard. **⚡ Enable Essentials** turns on the safe basics for a new group
+  (Auto-Accept, Auto-Delete, Welcome, Goodbye) in a single tap.
+- **👁 Previews** — every feature that sends a message (Recurring, Auto-Delete,
+  Auto-Accept, Welcome, Goodbye, Referral) has a Preview button that sends you
+  a real sample message (with your name and the group title filled in) so you
+  can see exactly what members will get before enabling it.
 - **Onboarding:** when the bot is added to a group it posts a short setup
   guide (make it admin → open /settings → /help), and warns if whitelist
   mode requires approving the group first.
+
+Double-tapping buttons and re-editing the same text are handled gracefully
+(no-op edits and double deletes are silently ignored), so the menus never
+throw errors.
 
 ### Connections hub (shared)
 - `/connect` — link a group/channel to your account (run inside it as admin, or `/connect <id>` in PM). The linked chat becomes your **active** chat.
