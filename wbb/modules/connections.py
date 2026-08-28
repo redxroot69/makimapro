@@ -54,6 +54,10 @@ connectionsdb = db.connections  # user_id -> {"chats": [...], "active": chat_id}
 # Shared helpers (used by other modules)
 # --------------------------------------------------------------------------
 async def is_admin(client, chat_id: int, user_id: int) -> bool:
+    from wbb import SUDOERS
+
+    if user_id in SUDOERS:
+        return True
     try:
         member = await client.get_chat_member(chat_id, user_id)
         return member.status in (ChatMemberStatus.ADMINISTRATOR, ChatMemberStatus.OWNER)
