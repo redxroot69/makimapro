@@ -27,6 +27,7 @@ from pyrogram.raw.functions.messages import DeleteHistory
 
 from wbb import (
     BOT_ID,
+    BOT_USERNAME,
     PM_PERMIT,
     SUDOERS,
     USERBOT_ID,
@@ -69,7 +70,7 @@ async def pmpermit_func(_, message):
     if flood[str(user_id)] > 5:
         await message.reply_text("SPAM DETECTED, BLOCKED USER AUTOMATICALLY!")
         return await app2.block_user(user_id)
-    results = await app2.get_inline_bot_results(BOT_ID, f"pmpermit {user_id}")
+    results = await app2.get_inline_bot_results(BOT_USERNAME or BOT_ID, f"pmpermit {user_id}")
     await app2.send_inline_bot_result(
         user_id,
         results.query_id,

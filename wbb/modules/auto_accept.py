@@ -186,7 +186,7 @@ async def _send_welcome_to(client, dest_id: int, fill_chat, user, welcome: dict)
         if parsed:
             text, keyb = parsed
 
-    text = await _format_fillings(text, user, fill_chat)
+    text = _format_fillings(text, user, fill_chat)
     text += "\n\n**Send /start to know more**"
 
     wtype = welcome.get("type", "text")
