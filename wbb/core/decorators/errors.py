@@ -5,7 +5,7 @@ from functools import wraps
 
 from pyrogram.errors.exceptions.forbidden_403 import ChatWriteForbidden
 
-from wbb import LOG_GROUP_ID, app
+from wbb import LOG_GROUP_ID, app, log
 
 
 def split_limits(text):
@@ -45,8 +45,12 @@ def capture_err(func):
                     "".join(errors),
                 ),
             )
-            for x in error_feedback:
-                await app.send_message(LOG_GROUP_ID, x)
+            if LOG_GROUP_ID:
+                for x in error_feedback:
+                    try:
+                        await app.send_message(LOG_GROUP_ID, x)
+                    except Exception as log_err:
+                        log.error(f"Failed to send error message to LOG_GROUP_ID: {log_err}")
             raise err
 
     return capture

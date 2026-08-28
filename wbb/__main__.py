@@ -99,7 +99,11 @@ async def start_bot():
             )
 
         else:
-            await app.send_message(LOG_GROUP_ID, "Bot started!")
+            if LOG_GROUP_ID:
+                try:
+                    await app.send_message(LOG_GROUP_ID, "Bot started!")
+                except Exception as e:
+                    log.error(f"Failed to send start message to LOG_GROUP_ID: {e}")
     except Exception:
         pass
 
