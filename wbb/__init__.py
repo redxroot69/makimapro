@@ -210,12 +210,18 @@ app = ApprovedClient(
 
 log.info("Starting bot client")
 app.start()
-log.info("Starting userbot client")
-app2.start()
+
+userbot_started = False
+if SESSION_STRING or PHONE_NUMBER:
+    try:
+        log.info("Starting userbot client")
+        app2.start()
+        userbot_started = True
+    except Exception as e:
+        log.error(f"Userbot failed to start: {e}. Continuing without userbot.")
 
 log.info("Gathering profile info")
 x = app.get_me()
-y = app2.get_me()
 
 BOT_ID = x.id
 BOT_NAME = x.first_name + (x.last_name or "")
@@ -223,14 +229,29 @@ BOT_USERNAME = x.username
 BOT_MENTION = x.mention
 BOT_DC_ID = x.dc_id
 
-USERBOT_ID = y.id
-USERBOT_NAME = y.first_name + (y.last_name or "")
-USERBOT_USERNAME = y.username
-USERBOT_MENTION = y.mention
-USERBOT_DC_ID = y.dc_id
-
-if USERBOT_ID not in SUDOERS:
-    SUDOERS.add(USERBOT_ID)
+if userbot_started:
+    try:
+        y = app2.get_me()
+        USERBOT_ID = y.id
+        USERBOT_NAME = y.first_name + (y.last_name or "")
+        USERBOT_USERNAME = y.username
+        USERBOT_MENTION = y.mention
+        USERBOT_DC_ID = y.dc_id
+        if USERBOT_ID not in SUDOERS:
+            SUDOERS.add(USERBOT_ID)
+    except Exception as e:
+        log.error(f"Failed to fetch userbot profile: {e}")
+        USERBOT_ID = 0
+        USERBOT_NAME = ""
+        USERBOT_USERNAME = ""
+        USERBOT_MENTION = ""
+        USERBOT_DC_ID = 0
+else:
+    USERBOT_ID = 0
+    USERBOT_NAME = ""
+    USERBOT_USERNAME = ""
+    USERBOT_MENTION = ""
+    USERBOT_DC_ID = 0
 
 log.info("Initializing Telegraph client")
 telegraph = Telegraph(domain="graph.org")
