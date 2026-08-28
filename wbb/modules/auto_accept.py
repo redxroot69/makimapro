@@ -459,29 +459,33 @@ async def aa_input_handler(client, message: Message):
     if awaiting == "welcome":
         welcome = None
         if message.text:
-            welcome = {"type": "text", "text": message.text.markdown, "file_id": None}
+            welcome = {"type": "text", "text": message.text.markdown if hasattr(message.text, "markdown") else str(message.text), "file_id": None}
         elif message.photo:
+            caption_text = (message.caption.markdown if hasattr(message.caption, "markdown") else str(message.caption)) if message.caption else ""
             welcome = {
                 "type": "photo",
-                "text": message.caption.markdown if message.caption else "",
+                "text": caption_text,
                 "file_id": message.photo.file_id,
             }
         elif message.video:
+            caption_text = (message.caption.markdown if hasattr(message.caption, "markdown") else str(message.caption)) if message.caption else ""
             welcome = {
                 "type": "video",
-                "text": message.caption.markdown if message.caption else "",
+                "text": caption_text,
                 "file_id": message.video.file_id,
             }
         elif message.animation:
+            caption_text = (message.caption.markdown if hasattr(message.caption, "markdown") else str(message.caption)) if message.caption else ""
             welcome = {
                 "type": "animation",
-                "text": message.caption.markdown if message.caption else "",
+                "text": caption_text,
                 "file_id": message.animation.file_id,
             }
         elif message.document:
+            caption_text = (message.caption.markdown if hasattr(message.caption, "markdown") else str(message.caption)) if message.caption else ""
             welcome = {
                 "type": "document",
-                "text": message.caption.markdown if message.caption else "",
+                "text": caption_text,
                 "file_id": message.document.file_id,
             }
         if not welcome:
